@@ -1,10 +1,10 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
 <meta name="theme-color" content="#0b0b0c">
-<meta name="enamad" content="15490256" />
 <title>سکه طلا</title>
 <meta name="description" content="رستوران فست‌فود سکه طلا - سفارش آنلاین با تحویل زیر ۲۰ دقیقه و کیفیت طلایی">
 
@@ -677,31 +677,6 @@
     font-size: .82rem;
   }
 
-  /* ========== Enamad Logo ========== */
-  .enamad-wrap {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 28px 0 8px;
-  }
-  .enamad-wrap a {
-    display: inline-block;
-    line-height: 0;
-  }
-  .enamad-wrap img {
-    width: 110px !important;
-    height: auto !important;
-    max-width: none !important;
-    background: #ffffff;
-    border-radius: 10px;
-    padding: 6px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
-    transition: transform .3s var(--ease);
-  }
-  .enamad-wrap img:hover {
-    transform: scale(1.06);
-  }
-
   /* ========== Voice FAB ========== */
   .mic-fab {
     position: fixed;
@@ -1287,6 +1262,273 @@
     background: var(--gold-matte);
     border-radius: 4px;
   }
+
+
+
+
+
+
+
+  /* ========== Page Nav (header) ========== */
+  .page-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .page-nav button {
+    color: var(--black);
+    font-weight: 600;
+    font-size: .92rem;
+    padding: 8px 14px;
+    border-radius: 999px;
+    transition: background .25s var(--ease), color .25s var(--ease);
+  }
+  .site-header.scrolled .page-nav button {
+    color: var(--white);
+  }
+  .page-nav button:hover {
+    background: rgba(184, 144, 47, .15);
+    color: var(--gold-matte);
+  }
+  .site-header.scrolled .page-nav button:hover {
+    background: rgba(240, 199, 94, .15);
+    color: var(--gold-bright);
+  }
+
+  /* ========== Content Modal (Rules / Complaints) ========== */
+  .content-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    background: rgba(8, 8, 9, .65);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s var(--ease), visibility .3s;
+  }
+  .content-modal.open {
+    opacity: 1;
+    visibility: visible;
+  }
+  .content-modal-box {
+    background: var(--white);
+    width: 100%;
+    max-width: 720px;
+    max-height: 88vh;
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: translateY(30px) scale(.97);
+    transition: transform .35s var(--ease);
+    box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .5);
+  }
+  .content-modal.open .content-modal-box {
+    transform: translateY(0) scale(1);
+  }
+  .content-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 26px;
+    background: var(--black);
+    color: var(--white);
+    flex-shrink: 0;
+    border-bottom: 2px solid var(--gold-matte);
+  }
+  .content-modal-head h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .content-modal-head .gold-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gold-line);
+    box-shadow: 0 0 12px rgba(240, 199, 94, .8);
+  }
+  .content-modal-close {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .08);
+    color: var(--white);
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .25s, transform .25s;
+  }
+  .content-modal-close:hover {
+    background: rgba(240, 199, 94, .25);
+    transform: rotate(90deg);
+  }
+  .content-modal-body {
+    padding: 28px 30px 34px;
+    overflow-y: auto;
+    line-height: 1.9;
+  }
+  .content-modal-body h3 {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--gold-matte);
+    margin: 22px 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .content-modal-body h3:first-child {
+    margin-top: 0;
+  }
+  .content-modal-body h3::before {
+    content: '';
+    width: 6px;
+    height: 18px;
+    border-radius: 3px;
+    background: var(--gold-line);
+    flex-shrink: 0;
+  }
+  .content-modal-body p {
+    color: #444;
+    font-size: .95rem;
+    margin-bottom: 6px;
+  }
+  .content-modal-body ul {
+    padding-right: 20px;
+    margin-bottom: 6px;
+  }
+  .content-modal-body ul li {
+    color: #444;
+    font-size: .95rem;
+    margin-bottom: 6px;
+    position: relative;
+    padding-right: 16px;
+  }
+  .content-modal-body ul li::before {
+    content: '✦';
+    color: var(--gold-matte);
+    position: absolute;
+    right: 0;
+    font-size: .8rem;
+  }
+  .content-modal-body::-webkit-scrollbar {
+    width: 6px;
+  }
+  .content-modal-body::-webkit-scrollbar-track {
+    background: #f1efe9;
+  }
+  .content-modal-body::-webkit-scrollbar-thumb {
+    background: var(--gold-matte);
+    border-radius: 4px;
+  }
+
+  /* ========== Complaint Form (inside modal) ========== */
+  .complaint-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .complaint-form .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .complaint-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .complaint-form label {
+    font-weight: 700;
+    font-size: .88rem;
+    color: var(--black);
+  }
+  .complaint-form input,
+  .complaint-form select,
+  .complaint-form textarea {
+    font-family: inherit;
+    font-size: .92rem;
+    padding: 11px 14px;
+    border: 1.5px solid #e3ddca;
+    border-radius: var(--radius-sm);
+    background: #faf8f5;
+    outline: none;
+    transition: border-color .25s, box-shadow .25s;
+    color: var(--black);
+  }
+  .complaint-form input:focus,
+  .complaint-form select:focus,
+  .complaint-form textarea:focus {
+    border-color: var(--gold-matte);
+    box-shadow: 0 0 0 3px rgba(184, 144, 47, .15);
+    background: var(--white);
+  }
+  .complaint-form textarea {
+    resize: vertical;
+    min-height: 110px;
+  }
+  .complaint-form .submit-btn {
+    background: var(--gold-line);
+    color: #1a1404;
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 14px;
+    border-radius: 999px;
+    box-shadow: var(--shadow-gold);
+    transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+    margin-top: 6px;
+  }
+  .complaint-form .submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-gold-lg);
+  }
+  .complaint-form .form-note {
+    font-size: .82rem;
+    color: var(--text-muted-dark);
+    text-align: center;
+    margin-top: 4px;
+  }
+
+  @media (max-width: 680px) {
+    .page-nav button {
+      font-size: .82rem;
+      padding: 6px 10px;
+    }
+    .content-modal {
+      padding: 0;
+      align-items: flex-end;
+    }
+    .content-modal-box {
+      max-height: 92vh;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+    .content-modal-head {
+      padding: 18px 18px;
+    }
+    .content-modal-head h2 {
+      font-size: 1.1rem;
+    }
+    .content-modal-body {
+      padding: 20px 18px 26px;
+    }
+    .complaint-form .form-row {
+      grid-template-columns: 1fr;
+    }
+  }
+
+
+
+
+
+
 </style>
 </head>
 <body>
@@ -1308,6 +1550,12 @@
         <button class="btn-ghost">ورود</button>
         <button class="btn-outline-gold">ثبت‌نام</button>
       </nav> -->
+      <nav class="page-nav">
+        <button type="button" data-open-modal="rulesModal">قوانین ما</button>
+        <button type="button" data-open-modal="complaintsModal">شکایات</button>
+      </nav>
+
+
     </div>
   </header>
 
@@ -1320,13 +1568,14 @@
         <h1 class="reveal">سفارش طلایی<br><span class="gold-text">تحویل فوری</span></h1>
         <p class="hero-sub reveal">طعم اصیل، مواد تازه و کیفیت طلایی؛ سفارش شما در کمتر از ۲۰ دقیقه به دستتان می‌رسد.</p>
         <div class="hero-actions reveal">
-          <a href="/menu" class="btn-cta" id="ctaOrder">ثبت سفارش آنلاین</a>
+          <a href="http://online.seketalashop.ir/mnu/357/SuqUx8Lz34" class="btn-cta" id="ctaOrder">ثبت سفارش آنلاین</a>
           <button class="btn-outline-gold" id="ctaVoiceHero">💬 چت با سکه طلا</button>
         </div>
       </div>
       <div class="hero-image reveal">
         <div class="coin-frame">
-          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=80" alt="برگر طلایی سکه طلا">
+          <img src="{% static 'landing/images/burger-golden.jpeg' %}" alt="برگر طلایی سکه طلا">
+          
           <div class="coin-badge">۱۰۰٪<br>تازه</div>
         </div>
       </div>
@@ -1370,40 +1619,40 @@
       <div class="container">
         <div class="section-head reveal">
           <h2>محبوب‌ترین‌های منو</h2>
-          <p>طعم‌هایی که مشتریان سکه طلا بیشترین سفارش را می‌دهند</p>
+          <p>طعم‌هایی که مشتریان سکه طلا بیشترین سفارش می‌دهند</p>
         </div>
         <div class="menu-grid reveal-stagger">
           <article class="menu-card reveal" style="--i:0">
             <div class="menu-card-img">
-              <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=75" alt="برگر طلایی">
-              <div class="menu-price">۱۸۹<br>هزار</div>
+              <img src="{% static 'landing/images/burger-golden.jpeg' %}" alt="برگر طلایی سکه طلا">
+
             </div>
             <div class="menu-card-body"><h4>برگر طلایی</h4><span>پنیر چدار، سس مخصوص</span></div>
           </article>
           <article class="menu-card reveal" style="--i:1">
             <div class="menu-card-img">
-              <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=500&q=75" alt="مرغ سرخ‌شده">
-              <div class="menu-price">۱۶۵<br>هزار</div>
+              <img src="{% static 'landing/images/sookhari.PNG' %}" alt="مرغ سرخ‌شده">
+
             </div>
             <div class="menu-card-body"><h4>مرغ سوخاری سکه‌ای</h4><span>سوخاری ترد و خوش‌طعم</span></div>
           </article>
           <article class="menu-card reveal" style="--i:2">
             <div class="menu-card-img">
-              <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=500&q=75" alt="پیتزا">
-              <div class="menu-price">۲۴۹<br>هزار</div>
+              <img src="{% static 'landing/images/pizza.jpeg' %}" alt="پیتزا">
+
             </div>
-            <div class="menu-card-body"><h4>پیتزا سلطنتی</h4><span>پپرونی و قارچ تازه</span></div>
+            <div class="menu-card-body"><h4>پیتزا بیف ترک</h4><span>گوشت تازه</span></div>
           </article>
           <article class="menu-card reveal" style="--i:3">
             <div class="menu-card-img">
-              <img src="https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=500&q=75" alt="سیب‌زمینی سرخ‌شده">
-              <div class="menu-price">۶۹<br>هزار</div>
+              <img src="{% static 'landing/images/sib.jpeg' %}" alt="سیب‌زمینی سرخ‌شده">
+
             </div>
             <div class="menu-card-body"><h4>سیب‌زمینی طلایی</h4><span>سرخ‌شده با ادویه مخصوص</span></div>
           </article>
         </div>
         <div class="see-all-wrap reveal">
-          <a href="/menu" class="btn-outline-gold see-all-link">مشاهده منوی کامل</a>
+          <a href="https://menu.seketalashop.ir" class="btn-outline-gold see-all-link">مشاهده منوی کامل</a>
         </div>
       </div>
     </section>
@@ -1419,17 +1668,17 @@
           <div class="testi-card reveal" style="--i:0">
             <div class="testi-stars">★★★★★</div>
             <p>سرعت تحویل واقعاً عالی بود و برگر هنوز داغ بود وقتی رسید. کیفیت گوشت و سس مخصوصش فوق‌العاده‌ست.</p>
-            <div class="testi-user"><div class="testi-avatar">ر.ک</div><div><strong>رضا کریمی</strong><span>تهران</span></div></div>
+            <div class="testi-user"><div class="testi-avatar">ر.ک</div><div><strong>رضا کریمی</strong></div></div>
           </div>
           <div class="testi-card reveal" style="--i:1">
             <div class="testi-stars">★★★★★</div>
             <p>سفارش صوتی‌شون رو امتحان کردم، خیلی راحت بود؛ فقط حرف زدم و سفارش ثبت شد. خیلی به‌روز و کاربردیه.</p>
-            <div class="testi-user"><div class="testi-avatar">س.م</div><div><strong>سارا محمدی</strong><span>کرج</span></div></div>
+            <div class="testi-user"><div class="testi-avatar">س.م</div><div><strong>سارا محمدی</strong></div></div>
           </div>
           <div class="testi-card reveal" style="--i:2">
             <div class="testi-stars">★★★★☆</div>
-            <p>پیتزای سلطنتی‌شون محشره و همیشه تازه به‌نظر می‌رسه. فقط امیدوارم تنوع منو رو هم بیشتر کنن.</p>
-            <div class="testi-user"><div class="testi-avatar">ع.ن</div><div><strong>علی نوری</strong><span>اصفهان</span></div></div>
+            <p>پیتزا شون محشره و همیشه تازه به‌نظر می‌رسه. فقط امیدوارم تنوع منو رو هم بیشتر کنن.</p>
+            <div class="testi-user"><div class="testi-avatar">ع.ن</div><div><strong>علی نوری</strong></div></div>
           </div>
         </div>
       </div>
@@ -1455,6 +1704,14 @@
           </div>
         </div>
         <div class="footer-col">
+          <h5>اطلاعات</h5>
+          <ul>
+            <li><a href="#" data-open-modal="rulesModal">قوانین ما</a></li>
+            <li><a href="#" data-open-modal="complaintsModal">شکایات</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
           <h5>دسترسی سریع</h5>
           <ul>
             <li><a href="#top">صفحه اصلی</a></li>
@@ -1466,27 +1723,21 @@
         <div class="footer-col">
           <h5>تماس با ما</h5>
           <ul>
-            <li>۰۲۱-۸۸۸۸۸۸۸۸</li>
-            <li>info@sekkehtala.ir</li>
-            <li>پاسخگویی: ۲۴ ساعته</li>
+            <li>031-91008100</li>
+            <li>info@sekkehtalashop.ir</li>
+            <li>پاسخگویی : ۶ تا ۱۲ شب</li>
           </ul>
         </div>
         <div class="footer-col">
           <h5>آدرس</h5>
           <ul>
-            <li>تهران، خیابون ولیعصر</li>
-            <li>پلاک ۱۲، طبقه همکف</li>
+            <li>اصفهان، خیابان وحید چهار راه خاقانی</li>
+            <li>فست فود سکه طلا</li>
           </ul>
         </div>
       </div>
-
-      <!-- Enamad Logo (moved outside the grid) -->
-      <div class="enamad-wrap">
-            <a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=8220382&Code=rvWLzrVjv9oEM3E7dm8sUMS2SBgeeMqI'><img referrerpolicy='origin' src='https://trustseal.enamad.ir/logo.aspx?id=8220382&Code=rvWLzrVjv9oEM3E7dm8sUMS2SBgeeMqI' alt='' style='cursor:pointer' code='rvWLzrVjv9oEM3E7dm8sUMS2SBgeeMqI'></a>
-      </div>
-
       <div class="footer-bottom">
-        <span>© ۱۴۰۴ سکه طلا. تمامی حقوق محفوظ است.</span>
+        <span>© 1405 سکه طلا. تمامی حقوق محفوظ است.</span>
         <span>طراحی شده با ❤ برای عاشقان فست‌فود</span>
       </div>
     </div>
@@ -1566,6 +1817,104 @@
     </div>
   </div>
 
+
+
+
+
+  <!-- ========== Rules Modal ========== -->
+  <div class="content-modal" id="rulesModal" role="dialog" aria-modal="true" aria-labelledby="rulesModalTitle">
+    <div class="content-modal-box">
+      <div class="content-modal-head">
+        <h2 id="rulesModalTitle"><span class="gold-dot"></span> قوانین ما</h2>
+        <button class="content-modal-close" type="button" data-close-modal aria-label="بستن">✕</button>
+      </div>
+      <div class="content-modal-body">
+        <h3>۱. شرایط عمومی</h3>
+        <p>با استفاده از خدمات رستوران سکه طلا، شما با کلیه قوانین مندرج در این صفحه موافقت می‌کنید. این قوانین ممکن است در آینده به‌روزرسانی شود و نسخه‌ی معتبر همیشه همین بخش است.</p>
+
+        <h3>۲. ثبت سفارش</h3>
+        <p>کاربران موظف‌اند هنگام ثبت سفارش، اطلاعات صحیح و کامل (نام، شماره تماس، آدرس دقیق) وارد نمایند. مسئولیت ارسال به آدرس اشتباه یا ناقص بر عهده‌ی مشتری است.</p>
+
+        <h3>۳. پرداخت</h3>
+        <p>پرداخت‌ها از طریق درگاه‌های بانکی امن انجام می‌شود. پس از تکمیل پرداخت، فاکتور سفارش برای شما صادر می‌گردد. در صورت کسر وجه و عدم ثبت سفارش، مبلغ حداکثر تا ۷۲ ساعت به حساب شما بازگردانده می‌شود.</p>
+
+        <h3>۴. ارسال و تحویل</h3>
+        <p>زمان تقریبی تحویل بین ۲۰ تا ۴۵ دقیقه در محدوده‌ی سرویس‌دهی است. در ساعات پرترافیک یا شرایط جوی نامساعد، ممکن است این زمان کمی افزایش یابد که از طریق پیامک اطلاع داده می‌شود.</p>
+
+        <h3>۵. بازگشت کالا</h3>
+        <ul>
+          <li>در صورت وجود نقص در سفارش، حداکثر تا ۲ ساعت پس از تحویل با پشتیبانی تماس بگیرید.</li>
+          <li>در صورت تأیید، سفارش اصلاح یا مبلغ آن بازگردانده خواهد شد.</li>
+          <li>غذاهای نیمه‌خورده مشمول بازگشت نیستند.</li>
+        </ul>
+
+        <h3>۶. حریم خصوصی</h3>
+        <p>اطلاعات شخصی شما تنها برای پردازش سفارش و بهبود خدمات استفاده می‌شود و در اختیار هیچ شخص ثالثی قرار نمی‌گیرد.</p>
+
+        <h3>۷. تغییر قوانین</h3>
+        <p>سکه طلا حق به‌روزرسانی این قوانین را برای بهبود خدمات محفوظ می‌دارد. تغییرات مهم از طریق همین صفحه اطلاع‌رسانی خواهد شد.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== Complaints Modal ========== -->
+  <div class="content-modal" id="complaintsModal" role="dialog" aria-modal="true" aria-labelledby="complaintsModalTitle">
+    <div class="content-modal-box">
+      <div class="content-modal-head">
+        <h2 id="complaintsModalTitle"><span class="gold-dot"></span> ثبت شکایات</h2>
+        <button class="content-modal-close" type="button" data-close-modal aria-label="بستن">✕</button>
+      </div>
+      <div class="content-modal-body">
+        <p style="margin-bottom:16px">اگر از خدمات ما ناراضی هستید یا مشکلی در سفارش خود دارید، فرم زیر را تکمیل کنید. تیم پشتیبانی حداکثر تا ۴۸ ساعت با شما تماس خواهد گرفت.</p>
+
+        <form class="complaint-form" id="complaintForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cName">نام و نام خانوادگی</label>
+              <input type="text" id="cName" name="name" required placeholder="مثلاً رضا کریمی">
+            </div>
+            <div class="form-group">
+              <label for="cPhone">شماره تماس</label>
+              <input type="tel" id="cPhone" name="phone" required placeholder="۰۹۱۲۳۴۵۶۷۸۹">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cEmail">ایمیل (اختیاری)</label>
+              <input type="email" id="cEmail" name="email" placeholder="you@example.com">
+            </div>
+            <div class="form-group">
+              <label for="cOrderId">شماره سفارش (اختیاری)</label>
+              <input type="text" id="cOrderId" name="orderId" placeholder="مثلاً SK-10234">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cSubject">موضوع شکایت</label>
+            <select id="cSubject" name="subject" required>
+              <option value="">انتخاب کنید...</option>
+              <option value="payment">مشکل در پرداخت</option>
+              <option value="delivery">مشکل در ارسال</option>
+              <option value="product">مشکل در کیفیت غذا</option>
+              <option value="support">مشکل با پشتیبانی</option>
+              <option value="other">سایر</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="cMessage">متن شکایت</label>
+            <textarea id="cMessage" name="message" required placeholder="لطفاً مشکل خود را با جزئیات بنویسید..."></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">ارسال شکایت</button>
+          <p class="form-note">اطلاعات شما محرمانه است و تنها برای پیگیری شکایت استفاده می‌شود.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+
   <!-- ========== Toast ========== -->
   <div class="toast" id="toastEl"></div>
 
@@ -1629,6 +1978,7 @@
       function openModal() {
         voiceModal.classList.add('open');
         document.body.style.overflow = 'hidden';
+        // Focus on input
         setTimeout(function() {
           chatInput.focus();
         }, 400);
@@ -1637,6 +1987,7 @@
       function closeModal() {
         voiceModal.classList.remove('open');
         document.body.style.overflow = '';
+        // Stop recording if active
         if (isChatRecording) {
           stopChatRecording();
         }
@@ -1665,11 +2016,13 @@
       var isProcessing = false;
       var orderItems = [];
 
+      // Auto-resize textarea
       chatInput.addEventListener('input', function() {
         this.style.height = 'auto';
         this.style.height = Math.min(this.scrollHeight, 100) + 'px';
       });
 
+      // Send message on Enter (without Shift)
       chatInput.addEventListener('keydown', function(e) {
         if (e.key === 'Enter' && !e.shiftKey) {
           e.preventDefault();
@@ -1677,6 +2030,7 @@
         }
       });
 
+      // Send message on button click
       sendBtn.addEventListener('click', sendMessage);
 
       // ===== Send Message =====
@@ -1684,6 +2038,7 @@
         var text = chatInput.value.trim();
         if (!text || isProcessing) return;
 
+        // Add user message
         addMessage('user', text);
         chatInput.value = '';
         chatInput.style.height = 'auto';
@@ -1692,9 +2047,11 @@
         micSmallBtn.disabled = true;
         isProcessing = true;
 
+        // Show loading
         chatLoading.classList.add('show');
         scrollToBottom();
 
+        // Send to chat API
         sendToChatAPI(text);
       }
 
@@ -1756,6 +2113,7 @@
           if (data.success && data.reply) {
             addMessage('system', data.reply);
 
+            // Check if order is complete
             if (data.order_complete && data.order_summary) {
               showOrderSummary(data.order_summary);
             }
@@ -1789,6 +2147,7 @@
           return;
         }
 
+        // Send confirmation to server
         fetch('/api/confirm-order', {
           method: 'POST',
           headers: {
@@ -1807,8 +2166,10 @@
         .then(function(data) {
           if (data.success) {
             showToast('🎉 سفارش شما با موفقیت ثبت شد! طلایی‌ها در راهند.', 4000);
+            // Add system message
             addMessage('system', '✅ سفارش شما ثبت شد! منتظر تحویل طلایی باشید. 🎉');
             orderSummary.classList.remove('show');
+            // Reset order items
             orderItems = [];
           } else {
             throw new Error(data.message || 'خطا در ثبت سفارش');
@@ -1923,72 +2284,172 @@
         }
       }
 
-      // ===== Send Audio to Server =====
-      function sendChatAudioToServer(audioBlob) {
-        var formData = new FormData();
-        formData.append('audio', audioBlob, 'recording.wav');
+// ===== Send Audio to Server =====
+function sendChatAudioToServer(audioBlob) {
+    var formData = new FormData();
+    formData.append('audio', audioBlob, 'recording.wav');
 
-        chatLoading.classList.add('show');
-        isProcessing = true;
-        chatInput.disabled = true;
-        sendBtn.disabled = true;
-        micSmallBtn.disabled = true;
+    // Show loading
+    chatLoading.classList.add('show');
+    isProcessing = true;
+    chatInput.disabled = true;
+    sendBtn.disabled = true;
+    micSmallBtn.disabled = true;
 
-        var apiUrl = '/api/speech-to-text/';
+    // استفاده از مسیر کامل با اسلش آخر
+    const apiUrl = '/api/speech-to-text';  // حتماً با اسلش آخر
+    
+    console.log('Sending request to:', apiUrl);
+    console.log('FormData entries:');
+    for (let pair of formData.entries()) {
+        console.log(pair[0], pair[1]);
+    }
 
-        console.log('Sending request to:', apiUrl);
-
-        fetch(apiUrl, {
-          method: 'POST',
-          body: formData,
-          headers: {
+    fetch(apiUrl, {
+        method: 'POST',
+        body: formData,
+        // اضافه کردن headers برای دیباگ
+        headers: {
             'X-Requested-With': 'XMLHttpRequest',
-          }
-        })
-        .then(function(response) {
-          console.log('Response status:', response.status);
-          return response.text().then(function(text) {
+        }
+    })
+    .then(function(response) {
+        console.log('Response status:', response.status);
+        console.log('Response headers:', response.headers);
+        
+        // ابتدا محتوای پاسخ را به صورت متن بگیرید
+        return response.text().then(function(text) {
             console.log('Raw response (first 500 chars):', text.substring(0, 500));
-
+            
+            // اگر پاسخ با <!DOCTYPE شروع شد، یعنی HTML برگشته
             if (text.trim().startsWith('<!DOCTYPE') || text.trim().startsWith('<html')) {
-              console.error('Server returned HTML instead of JSON');
-              throw new Error('سرور صفحه HTML برگردانده است. مسیر API اشتباه است یا خطای 500 رخ داده است.');
+                console.error('Server returned HTML instead of JSON');
+                throw new Error('سرور صفحه HTML برگردانده است. مسیر API اشتباه است یا خطای 500 رخ داده است.');
             }
-
+            
+            // تلاش برای تبدیل به JSON
             try {
-              var data = JSON.parse(text);
-              console.log('Parsed JSON:', data);
-              return data;
+                var data = JSON.parse(text);
+                console.log('Parsed JSON:', data);
+                return data;
             } catch (e) {
-              console.error('Failed to parse JSON:', text.substring(0, 200));
-              throw new Error('پاسخ سرور JSON معتبر نیست: ' + text.substring(0, 100));
+                console.error('Failed to parse JSON:', text.substring(0, 200));
+                throw new Error('پاسخ سرور JSON معتبر نیست: ' + text.substring(0, 100));
             }
-          });
-        })
-        .then(function(data) {
-          console.log('Speech-to-text response:', data);
-
-          if (data.success && data.text) {
+        });
+    })
+    .then(function(data) {
+        console.log('Speech-to-text response:', data);
+        
+        if (data.success && data.text) {
+            // Add the transcribed text as user message
             addMessage('user', data.text);
+            // Then send to chat API
             sendToChatAPI(data.text);
-          } else {
+        } else {
             throw new Error(data.message || 'متن تبدیل شده دریافت نشد');
-          }
-        })
-        .catch(function(err) {
-          chatLoading.classList.remove('show');
-          isProcessing = false;
-          chatInput.disabled = false;
-          sendBtn.disabled = false;
-          micSmallBtn.disabled = false;
+        }
+    })
+    .catch(function(err) {
+        chatLoading.classList.remove('show');
+        isProcessing = false;
+        chatInput.disabled = false;
+        sendBtn.disabled = false;
+        micSmallBtn.disabled = false;
+        
+        console.error('Speech-to-text error:', err);
+        console.error('Error stack:', err.stack);
+        
+        showToast('⚠️ تبدیل صدا ناموفق: ' + err.message, 4000);
+        addMessage('system', '⚠️ متاسفانه صدای شما تشخیص داده نشد. لطفاً دوباره تلاش کنید یا پیام خود را تایپ کنید.');
+    });
+}
 
-          console.error('Speech-to-text error:', err);
-          showToast('⚠️ تبدیل صدا ناموفق: ' + err.message, 4000);
-          addMessage('system', '⚠️ متاسفانه صدای شما تشخیص داده نشد. لطفاً دوباره تلاش کنید یا پیام خود را تایپ کنید.');
+
+
+
+
+      // ===== Content Modals (Rules / Complaints) =====
+      var contentModals = document.querySelectorAll('.content-modal');
+
+      function openContentModal(id) {
+        var modal = document.getElementById(id);
+        if (!modal) return;
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeContentModal(modal) {
+        if (!modal) return;
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      // Open buttons (data-open-modal)
+      document.querySelectorAll('[data-open-modal]').forEach(function(el) {
+        el.addEventListener('click', function(e) {
+          e.preventDefault();
+          var id = this.getAttribute('data-open-modal');
+          openContentModal(id);
+        });
+      });
+
+      // Close buttons & backdrop clicks
+      contentModals.forEach(function(modal) {
+        modal.addEventListener('click', function(e) {
+          if (e.target === modal) closeContentModal(modal);
+        });
+        modal.querySelectorAll('[data-close-modal]').forEach(function(btn) {
+          btn.addEventListener('click', function() { closeContentModal(modal); });
+        });
+      });
+
+      // ESC closes content modals (extend existing ESC handler behavior)
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+          contentModals.forEach(function(modal) {
+            if (modal.classList.contains('open')) closeContentModal(modal);
+          });
+        }
+      });
+
+      // ===== Complaint Form Submit =====
+      var complaintForm = document.getElementById('complaintForm');
+      if (complaintForm) {
+        complaintForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+
+          var name = document.getElementById('cName').value.trim();
+          var phone = document.getElementById('cPhone').value.trim();
+          var subject = document.getElementById('cSubject').value;
+          var message = document.getElementById('cMessage').value.trim();
+
+          if (!name || !phone || !subject || !message) {
+            showToast('⚠️ لطفاً فیلدهای ستاره‌دار را تکمیل کنید.', 3000);
+            return;
+          }
+
+          if (phone.replace(/\D/g, '').length < 10) {
+            showToast('⚠️ شماره تماس معتبر نیست.', 3000);
+            return;
+          }
+
+          // Demo: just show success. Replace with fetch('/api/complaints', ...) if backend exists
+          showToast('✅ شکایت شما با موفقیت ثبت شد. تا ۴۸ ساعت آینده با شما تماس می‌گیریم.', 4500);
+          complaintForm.reset();
+          closeContentModal(document.getElementById('complaintsModal'));
         });
       }
 
-      // ===== Keyboard shortcut for chat (Ctrl+Shift+C) =====
+
+
+
+
+
+
+
+
+// ===== Keyboard shortcut for chat (Ctrl+Shift+C) =====
       document.addEventListener('keydown', function(e) {
         if (e.ctrlKey && e.shiftKey && (e.key === 'C' || e.key === 'c')) {
           e.preventDefault();
@@ -2003,8 +2464,182 @@
         }
       });
 
+      // ===== Initial focus =====
+      // Focus input when modal opens (already handled in openModal)
+
     })();
   </script>
+
+
+
+
+
+<script>
+(function() {
+  'use strict';
+
+  // ===== CSRF helper =====
+  function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+      const cookies = document.cookie.split(';');
+      for (let i = 0; i < cookies.length; i++) {
+        const cookie = cookies[i].trim();
+        if (cookie.substring(0, name.length + 1) === (name + '=')) {
+          cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+          break;
+        }
+      }
+    }
+    return cookieValue;
+  }
+
+  // ===== Toast =====
+  var toastEl = document.getElementById('toastEl');
+  var toastTimer = null;
+  function showToast(msg, duration) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() {
+      toastEl.classList.remove('show');
+    }, duration || 2800);
+  }
+
+  // ===== Content Modals (Rules / Complaints) =====
+  var contentModals = document.querySelectorAll('.content-modal');
+
+  function openContentModal(id) {
+    var modal = document.getElementById(id);
+    if (!modal) return;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeContentModal(modal) {
+    if (!modal) return;
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('[data-open-modal]').forEach(function(el) {
+    el.addEventListener('click', function(e) {
+      e.preventDefault();
+      openContentModal(this.getAttribute('data-open-modal'));
+    });
+  });
+
+  contentModals.forEach(function(modal) {
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) closeContentModal(modal);
+    });
+    modal.querySelectorAll('[data-close-modal]').forEach(function(btn) {
+      btn.addEventListener('click', function() { closeContentModal(modal); });
+    });
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      contentModals.forEach(function(modal) {
+        if (modal.classList.contains('open')) closeContentModal(modal);
+      });
+    }
+  });
+
+  // ============================================================
+  // ✅ SUBMIT COMPLAINT → Django backend
+  // ============================================================
+  var complaintForm = document.getElementById('complaintForm');
+  if (complaintForm) {
+    complaintForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // ---- Collect fields ----
+      var name    = document.getElementById('cName').value.trim();
+      var phone   = document.getElementById('cPhone').value.trim();
+      var email   = document.getElementById('cEmail').value.trim();
+      var orderId = document.getElementById('cOrderId').value.trim();
+      var subject = document.getElementById('cSubject').value;
+      var message = document.getElementById('cMessage').value.trim();
+
+      // ---- Client-side validation ----
+      if (!name || !phone || !subject || !message) {
+        showToast('⚠️ لطفاً فیلدهای ستاره‌دار را تکمیل کنید.', 3000);
+        return;
+      }
+      if (phone.replace(/\D/g, '').length < 10) {
+        showToast('⚠️ شماره تماس معتبر نیست.', 3000);
+        return;
+      }
+
+      // ---- Button state ----
+      var submitBtn = complaintForm.querySelector('.submit-btn');
+      var originalText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'در حال ارسال...';
+
+      // ---- Send to Django ----
+      fetch('/complaints/api/', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRFToken': getCookie('csrftoken'),
+        },
+        body: JSON.stringify({
+          name: name,
+          phone: phone,
+          email: email,
+          order_id: orderId,
+          subject: subject,
+          message: message
+        })
+      })
+      .then(function(res) { return res.json().then(function(d) { return { status: res.status, data: d }; }); })
+      .then(function(result) {
+        var data = result.data;
+
+        if (data.success) {
+          // ---- Success ----
+          showToast('✅ ' + data.message, 4500);
+          complaintForm.reset();
+          closeContentModal(document.getElementById('complaintsModal'));
+
+          // 👇 برگشت به صفحه اصلی (بالای صفحه)
+          setTimeout(function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            // اگر می‌خواید واقعاً reload بشه:
+            // window.location.href = '/';
+          }, 500);
+        } else {
+          // ---- Server error ----
+          var errMsg = data.message || 'خطا در ثبت شکایت';
+          if (data.errors) {
+            var firstField = Object.keys(data.errors)[0];
+            if (firstField) errMsg += ' — ' + data.errors[firstField];
+          }
+          showToast('⚠️ ' + errMsg, 4000);
+        }
+      })
+      .catch(function(err) {
+        console.error('Complaint error:', err);
+        showToast('❌ خطا در ارتباط با سرور', 3500);
+      })
+      .finally(function() {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+      });
+    });
+  }
+
+})();
+</script>
+
+
+
+
+
+
+
 
 </body>
 </html>
