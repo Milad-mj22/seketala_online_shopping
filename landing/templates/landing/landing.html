@@ -5,27 +5,41 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
 <meta name="theme-color" content="#0b0b0c">
-<title>سکه طلا</title>
-<meta name="description" content=" فست‌فود سکه طلا - سفارش آنلاین با تحویل زیر ۲۰ دقیقه و کیفیت طلایی">
 
+<title>{% block title %}فست فود سکه طلا اصفهان | سفارش آنلاین ☎ 031-91008100{% endblock %}</title>
+<meta name="description" content="{% block description %}سفارش آنلاین و تلفنی فست فود سکه طلا در اصفهان، خیابان وحید، چهارراه خاقانی. برگر، پیتزا و مرغ سوخاری. تلفن: 031-91008100{% endblock %}">
+<meta name="robots" content="index, follow, max-snippet:-1">
+<link rel="canonical" href="http://menu.seketalashop.ir/">
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:type" content="restaurant.restaurant">
+<meta property="og:title" content="فست فود سکه طلا اصفهان">
+<meta property="og:description" content="سفارش آنلاین غذا از فست فود سکه طلا، تلفن 031-91008100">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:url" content="http://menu.seketalashop.ir/">
 
-{# عنوان صفحه - حتماً برای هر صفحه متفاوت باشد #}
-<title>{% block title %}سکه طلا | فروشگاه آنلاین{% endblock %}</title>
-
-{# توضیحات صفحه - حتماً برای هر صفحه متفاوت و مرتبط باشد #}
-<meta name="description" content="{% block description %}خرید انواع سکه و طلا به صورت آنلاین از فروشگاه سکه طلا{% endblock %}">
-
-{# کلمات کلیدی (اهمیت کمتری دارد ولی ضرری ندارد) #}
-<meta name="keywords" content="خرید سکه, طلا, فروشگاه طلا, سکه طلا">
-
-
+<link rel="icon" href="{% static 'landing/images/logo.svg' %}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FastFoodRestaurant",
+  "name": "فست فود سکه طلا",
+  "url": "https://menu.seketalashop.ir",
+  "telephone": "+98-31-91008100",
+  "image": "https://menu.seketalashop.ir{% static 'landing/images/burger-golden.jpeg' %}",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "خیابان وحید، چهارراه خاقانی",
+    "addressLocality": "اصفهان",
+    "addressCountry": "IR"
+  },
+  "servesCuisine": ["Fast Food", "Burger", "Pizza", "Fried Chicken"],
+  "priceRange": "$$"
+}
+</script>
 </head>
 
 <style>
@@ -1748,7 +1762,7 @@
           <h5>تماس با ما</h5>
           <ul>
             <li>031-91008100</li>
-            <li>info@sekkehtalashop.ir</li>
+            <li>info@sekehtalashop.ir</li>
             <li>پاسخگویی : ۶ تا ۱۲ شب</li>
           </ul>
         </div>
@@ -1759,6 +1773,7 @@
             <li>فست فود سکه طلا</li>
           </ul>
         </div>
+        <li><a href="tel:+983191008100">031-91008100</a></li>
 
 <!-- 👇 اینماد جدا، وسط‌چین -->
 <div class="footer-enamad">

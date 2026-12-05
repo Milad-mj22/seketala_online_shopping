@@ -3,11 +3,10 @@ from django.urls import reverse
 
 class StaticViewSitemap(Sitemap):
     priority = 1.0
-    changefreq = 'daily'
+    changefreq = 'weekly'
 
     def items(self):
-        # لیست نام URLهایی که می‌خواهید در نقشه سایت باشند
-        return ['landing:home', 'landing:menu'] 
+        return ['landing']
 
     def location(self, item):
         return reverse(item)
